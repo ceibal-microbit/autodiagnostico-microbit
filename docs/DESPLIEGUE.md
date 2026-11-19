@@ -26,7 +26,7 @@ Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no e
    ```
    Si pregunta si sobrescribir el manifiesto, respondé que sí. `clasp push` reemplaza todo el proyecto con lo que hay en `src/`.
 8. **Implementar por primera vez** (en el editor, una sola vez): *Implementar → Nueva implementación* → tipo *Aplicación web* → descripción `v0.1.0` → Ejecutar como: *Yo* → Quién tiene acceso: *Cualquier persona* → *Implementar*.
-   - Google pide autorizar. **Revisá que la lista tenga solo** ver y administrar la hoja de cálculo vinculada, enviar correo en tu nombre y mostrar contenido en Google Sheets. Si pide algo más, no aceptes y consultá.
+   - Google pide autorizar. **Revisá que la lista tenga solo** ver y administrar la hoja de cálculo vinculada y mostrar contenido en Google Sheets. Si pide algo más, no aceptes y consultá.
    - Anotá el **ID de implementación** y la **URL** en `.clasp.prueba.json`, en los campos `_deploymentId` y `_url`. Son notas tuyas: clasp las ignora.
 9. **Cerrar sesión:**
    ```

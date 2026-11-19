@@ -117,10 +117,9 @@ Las columnas de texto libre (`nombre`, `cedula`, `email`, `localidad`, `centro_t
 | Scope | Para qué |
 | --- | --- |
 | `spreadsheets.currentonly` | Leer y escribir **solo** la Sheet vinculada |
-| `script.send_mail` | Mandar el perfil por mail |
 | `script.container.ui` | Agregar el menú a la Sheet |
 
-El PDF se genera con `Utilities.newBlob(html, 'text/html').getAs('application/pdf')`, que no requiere Drive. Si en la fase 5 resultara necesario un permiso más, se consulta antes de agregarlo.
+No hay permiso de correo ni de Drive: la versión 1 no manda mails (decidido el 19/11/2026, ver `docs/DECISIONES.md`). El PDF se genera con `Utilities.newBlob(html, 'text/html').getAs('application/pdf')`, que no requiere Drive. Si en la fase 5 resultara necesario un permiso más, se consulta antes de agregarlo.
 
 Configuración de la web app: ejecutar como quien implementa (`USER_DEPLOYING`) y acceso para cualquier persona sin iniciar sesión (`ANYONE_ANONYMOUS`).
 

@@ -85,6 +85,8 @@
 
 ## Mails y topes
 
+- **La versión 1 no manda mails (decidido el 19/11/2026).** Se saca el permiso `script.send_mail` del manifiesto: el script solo puede leer y escribir su propia Sheet, sin Drive ni correo. El docente descarga su perfil en PDF. Lo de más abajo sobre mails, `modo_mail` y topes de mails queda **sin efecto** hasta que se decida volver a mandar mails; sigue escrito como referencia. Falta decidir qué hacer con el campo de correo (hoy obligatorio) y limpiar `docs/PLAN.md`, `docs/SEGURIDAD.md` y `docs/ESTADO.md`.
+
 - **Pasado el límite de 3 envíos por cédula por día, el docente ve su perfil y no se guarda nada.** Un rechazo revelaría si esa cédula ya respondió hoy. Quien repita más de 3 veces en un día no se entera de que esa vez no se guardó. Riesgo aceptado: alguien que conozca una cédula puede cargar 3 envíos con ella y la respuesta real de ese día no se guardaría, sin aviso. Al revisar las respuestas, conviene mirar las cédulas con filas de nombres o correos distintos.
 - **Un reintento no suma otra fila:** si en los últimos 10 minutos ya hay una fila con la misma cédula y las mismas respuestas, el docente ve su perfil y no se guarda otra. Pasa cuando se guardó, pero con mala señal el aviso no llegó al celular. Solo compara cédula y respuestas: si alguien corrige su centro o su nombre y repite lo mismo en esos 10 minutos, queda la primera fila.
 - **Ningún mail puede salir durante las pruebas.** En la fase 4 el código no usa ningún servicio de correo.

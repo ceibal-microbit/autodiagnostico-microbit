@@ -6,7 +6,7 @@ La web app no se publica para docentes hasta que todos los puntos estén tildado
 
 - [ ] El proyecto de Apps Script y la Sheet están en la unidad compartida del programa.
 - [ ] La cuenta dueña y la que publica es la cuenta dedicada del programa, con acceso solo a la carpeta del autodiagnóstico.
-- [ ] `src/appsscript.json` declara solo los scopes de `docs/ARQUITECTURA.md`: `spreadsheets.currentonly`, `script.send_mail`, `script.container.ui`.
+- [ ] `src/appsscript.json` declara solo los scopes de `docs/ARQUITECTURA.md`: `spreadsheets.currentonly`, `script.container.ui` (sin permiso de correo ni de Drive).
 - [ ] Web app: ejecutar como quien implementa, acceso para cualquier persona.
 - [ ] Hay una lista de quiénes editan el script y la Sheet (2 o 3 personas como máximo).
 - [ ] El resto del equipo accede con permiso de lectura.
