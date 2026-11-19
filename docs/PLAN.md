@@ -61,18 +61,15 @@ Todo en `src/nucleo.js`, sin servicios de Google, con tests:
 - [x] `repararLocalidad_` con objetos `Date` depende de la zona horaria: la Sheet de prueba usa Montevideo, igual que `appsscript.json`.
 - [x] `guardarRespuesta` no usa `machearCentro_`: los "No encuentro mi centro" se guardan como `pendiente de revisión`. El envío descartado por campo trampa o tiempo mínimo ve su perfil normal y no se guarda nada.
 
-## Fase 5 — PDF y mail (v0.5.0)
+## Fase 5 — PDF (v0.5.0)
 
 - [ ] Perfil en PDF con la identidad visual y el radar, generado en el servidor. Botón "Descargar en PDF" en el perfil. **Programado en la rama `fase-5a-pdf`. Probado a mano en la Sheet de prueba y en un Android (radar y colores bien, se descarga). Falta repetirlo en un iPhone (fase 6).** Se tilda al cerrar la fase.
 - [x] Reordenar las columnas de Respuestas (19/11/2026): centro, ubicación y datos del docente primero; `fecha_hora` después; versiones al final. Rama `fase-5b-orden-columnas`. Probado a mano en la Sheet de prueba con la URL `/dev`. **Al subirlo hay que borrar la pestaña Respuestas de prueba y correr "Preparar planilla"**, porque los encabezados viejos hacen rechazar los envíos.
-- [ ] Botón "Enviar por mail" en el perfil, que no excluye al de PDF. El mail sale solo si el docente lo pide.
+- [x] ~~Botón "Enviar por mail"~~: **descartado el 19/11/2026.** La versión 1 no manda mails y se sacó el permiso `script.send_mail`. Quedan sin efecto los puntos de mail de esta fase.
 - [x] ~~Cambiar la ayuda del correo~~: decidido el 05/11/2026 que **no** se cambia (ver `docs/DECISIONES.md`).
-- [ ] Envío por mail detrás de la llave `modo_mail`, que viene en `apagado`, con el límite por dirección (contando el correo sin la parte `+...`), los topes globales de mails por hora y por día, y registro en `mail_enviado`. En las pruebas solo se usa `solo_lista` con correos propios.
-- [ ] Aviso por mail al equipo al superar el tope por hora, también detrás de `modo_mail`. **Pospuesto el 05/11/2026; sigue siendo obligatorio antes de publicar (fase 7):** sin esto, un script podría agotar el tope y trabar el formulario sin que nadie se entere.
-- [ ] Un envío descartado, una cédula en su límite y un reintento tienen que recibir el mismo aviso al pedir el mail, y la respuesta no debe delatar si se guardó. Sacar `mailEnviado` del perfil, porque el mail ahora es a pedido.
-- [ ] Corrección de un correo mal escrito (decidido el 05/11/2026): un reintento idéntico con **otro correo** se guarda como fila nueva. Programarlo en `esReintento_` y probarlo.
-- [ ] El perfil se pierde si el docente recarga la página después de enviar: avisarlo junto a los botones de PDF y mail.
-- [ ] Manejo de la cuota diaria agotada.
+- [ ] **A decidir antes de publicar (fase 7):** cómo se entera el equipo de que se llegó al tope por hora. Sin permiso de correo no puede avisar por mail; hoy el aviso queda solo en *Ejecuciones*. Sin esto, un script podría agotar el tope y trabar el formulario sin que nadie se entere.
+- [ ] El perfil se pierde si el docente recarga la página después de enviar: avisarlo junto al botón de PDF.
+- [ ] Manejo de la cuota diaria de conversiones a PDF agotada (ver también fase 6: tope propio de `descargarPerfil`).
 
 ## Fase 6 — Auditoría (v0.9.0)
 
@@ -89,7 +86,7 @@ Todo en `src/nucleo.js`, sin servicios de Google, con tests:
 ## Fase 7 — Piloto (v1.0.0)
 
 - [ ] Crear la Sheet y el proyecto de **producción**; primer despliegue. Confirmar que la Sheet use la zona horaria de Montevideo.
-- [ ] Subir los topes de prueba en Config (referencia: 300 envíos por hora, 200 mails por hora, 1.200 por día) y pasar `modo_mail` a `activo`.
+- [ ] Subir los topes de prueba en Config (referencia: 300 envíos por hora). Sin mails: `modo_mail` y los topes de mails no se usan.
 - [ ] QR para la publicación que se envía a los centros: generarlo recién con la URL definitiva y publicar siempre sobre la misma implementación, para que siga funcionando después de repartida.
 - [ ] Piloto con un grupo chico de docentes; ajustar límites y textos.
 - [ ] Publicación.

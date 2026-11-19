@@ -25,7 +25,7 @@ El responsable del proyecto (Santi) coordina el programa micro:bit, tiene formac
 1. **Nunca ejecutar clasp.** Ni `clasp push`, ni `clasp deploy`, ni `clasp login`, ni ningún otro comando de clasp, ni los scripts de npm que lo llaman. Subir código a Google lo hace solo una persona (ver `docs/DESPLIEGUE.md`). Está bloqueado en `.claude/settings.json`; no intentes rodearlo.
 2. **Nunca leer ni tocar credenciales**: `.clasprc.json`, tokens, contraseñas.
 3. **Nada de datos reales de Ceibal en el repo.** Ni el catálogo real de centros ni respuestas de docentes (nombres, cédulas, correos). Para tests: `test/fixtures/universo-sintetico.json` y `test/fixtures/casos-macheo.json`. Si te pasan un archivo con datos reales, no lo copies al repo.
-4. **Solo cuatro funciones públicas del servidor** además de `doGet`: `obtenerDatosIniciales`, `guardarRespuesta`, `descargarPerfil` y `enviarPerfilPorMail`. Toda otra función de `src/*.js` termina en guion bajo (`limpiarCatalogo_`), para que no se pueda llamar desde el navegador. Única excepción: `onOpen`, porque Google exige ese nombre para el menú de la Sheet; solo arma el menú. Las funciones del menú terminan en guion bajo. `test/reglas.test.js` lo controla automáticamente.
+4. **Solo tres funciones públicas del servidor** además de `doGet`: `obtenerDatosIniciales`, `guardarRespuesta` y `descargarPerfil`. Toda otra función de `src/*.js` termina en guion bajo (`limpiarCatalogo_`), para que no se pueda llamar desde el navegador. Única excepción: `onOpen`, porque Google exige ese nombre para el menú de la Sheet; solo arma el menú. Las funciones del menú terminan en guion bajo. `test/reglas.test.js` lo controla automáticamente.
 5. **Permisos mínimos.** No agregar scopes a `src/appsscript.json` sin consultarlo. Los permitidos están en `docs/ARQUITECTURA.md`.
 6. **El servidor no confía en el navegador.** Valida todo lo que recibe y recalcula puntajes y niveles; nunca guarda lo que calculó la página.
 
@@ -38,7 +38,7 @@ src/                     → se sube tal cual a Apps Script (rootDir de clasp)
                            protección contra fórmulas. Sin servicios de Google. Se testea con Node.
   Codigo.js              → doGet, obtenerDatosIniciales, guardarRespuesta (usa nucleo.js y la Sheet)
   Catalogo.js            → limpieza del Universo → pestaña Centros (menú de la Sheet)
-  Correo.js              → PDF del perfil y envío por mail
+  Correo.js              → PDF del perfil (el nombre quedó de cuando se pensaba mandar mails; la versión 1 no manda)
   index.html             → la página (parte del prototipo de docs/prototipo/)
 test/                    → node:test sobre nucleo.js; fixtures sintéticos
 tools/usar-entorno.js    → elige el proyecto de Apps Script (prueba/producción) para clasp

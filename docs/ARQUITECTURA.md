@@ -16,10 +16,10 @@ El script está **vinculado** a la Sheet. Hay dos copias completas (Sheet + scri
 2. La página llama a `obtenerDatosIniciales()` → recibe centros, textos y versión. La búsqueda de centros ocurre en el navegador, sin más llamadas.
 3. El docente completa y envía → la página llama a `guardarRespuesta(envio)`.
 4. El servidor valida, recalcula, aplica límites y escribe la fila (con bloqueo). Si es un reintento reciente o la cédula ya llegó a su límite del día, devuelve el perfil sin escribir.
-5. Devuelve el perfil → la página lo muestra, con dos botones: descargar en PDF y enviar por mail.
-6. Si el docente toca un botón, la página llama a `descargarPerfil(envio)` o a `enviarPerfilPorMail(envio)`.
+5. Devuelve el perfil → la página lo muestra, con un botón para descargarlo en PDF.
+6. Si el docente toca el botón, la página llama a `descargarPerfil(envio)`.
 
-La página llama al servidor con `google.script.run`. Solo hay cuatro funciones públicas; todo lo demás termina en guion bajo.
+La página llama al servidor con `google.script.run`. Solo hay tres funciones públicas además de `doGet`; todo lo demás termina en guion bajo.
 
 Mientras el docente completa el formulario, el avance se guarda en `sessionStorage`: queda solo en esa pestaña del navegador y se borra al enviar, al cerrarla o si tiene más de 6 horas. Sirve para no perder las respuestas si el celular recarga la página.
 
@@ -66,7 +66,7 @@ Devuelve `{ ok: true, perfil }` o `{ ok: false, mensaje }`, con un mensaje gené
 {
   dimensiones: [{ id: "d1", suma: 11, promedio: 3.67, nivel: "d" }, …],
   proximoPaso: ["d2"],                     // ids; vacío si todas son consolidadas
-  mailEnviado: true
+  mailEnviado: false                       // sin uso desde que no se mandan mails; pendiente de sacar del código
 }
 ```
 

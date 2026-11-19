@@ -26,15 +26,15 @@
 - Web app con Google Apps Script + Google Sheets.
 - Dueña del proyecto y de la Sheet: la cuenta de Google dedicada al programa, en la unidad compartida del programa. Se publica desde esa cuenta.
 - La web app es un script **vinculado** a la Sheet (creado desde la Sheet con *Extensiones → Apps Script*).
-- Devolución inmediata en pantalla. Al final del perfil, dos botones que no se excluyen: descargar en PDF y enviar por mail. El mail no es automático: sale solo si el docente lo pide.
-- El PDF se genera en el servidor, con el mismo diseño para la descarga y para el mail.
+- Devolución inmediata en pantalla. Al final del perfil, un botón para descargarlo en PDF. **No se manda por mail (decidido el 19/11/2026).**
+- El PDF se genera en el servidor.
 - El servidor calcula puntajes y niveles. Los textos de devolución se leen de una pestaña de la Sheet, para editarlos sin tocar código.
 - Cada respuesta guarda la versión del instrumento y la versión de la app.
 
 ## Datos que se piden (nominal)
 
 - Nombre y apellido, cédula (validada con dígito verificador), correo electrónico (validado, con sugerencia ante errores de dominio como "gmial.com"), subsistema, departamento, localidad (salvo Montevideo) y centro educativo.
-- El correo sigue siendo obligatorio. Se usa para mandar el perfil en PDF si el docente lo pide.
+- El correo sigue siendo obligatorio **por ahora**, pero ya no se usa para mandar nada. **Pendiente de decidir:** sacar el campo (menos datos personales) o justificar para qué se guarda. Hoy el texto de ayuda del formulario dice "Te vamos a enviar tu perfil a este correo.", y eso ya no es cierto.
 - No se muestran resultados anteriores por cédula, porque no hay inicio de sesión.
 - Cada envío es una fila nueva, salvo un reintento o una cédula que ya llegó a su límite del día (ver "Mails y topes"). Un docente puede repetir el autodiagnóstico.
 
@@ -81,7 +81,6 @@
 - Legal (versión definitiva): texto de consentimiento, plazo de conservación, registro ante la URCDP.
 - Comunicación: logo oficial y archivos de la tipografía Ceibal Mozaic.
 - Links definitivos de la Guía y del Cuaderno de Actividades.
-- Confirmar en la cuenta dedicada su cuota real de mails. Es Workspace paga: según Google, 1.500 destinatarios por día.
 
 ## Mails y topes
 
