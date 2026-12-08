@@ -82,7 +82,7 @@ test('ningún color de fondo depende de CSS ni de bgcolor: el conversor a PDF de
 test('las franjas de color son SVG: la de arriba, una por dimensión con su color, y los cuadritos de las leyendas', () => {
   const html = n.armarHtmlPerfil_(datosDe(), 'Escuela', TEXTOS_INICIALES_, OPCIONES);
   assert.ok(html.includes('fill="#00635D"'), 'franja de arriba');
-  for (const color of ['#7BCDC1', '#D17EB2', '#F2E616', '#27B2D9', '#E6665D']) assert.ok(html.includes('<rect x="0" y="0" width="658" height="58" fill="' + color + '"/>'), color);
+  for (const color of ['#2F7DD6', '#D17EB2', '#F2E616', '#4CAF50', '#E6665D']) assert.ok(html.includes('<rect x="0" y="0" width="658" height="58" fill="' + color + '"/>'), color);
   assert.strictEqual((html.match(/width="14" height="14"/g) || []).length, 3 + 5);
   // El texto de las franjas se escapa como todo lo demás.
   const textos = Object.assign({}, TEXTOS_INICIALES_, { d3_nombre: ATAQUE });

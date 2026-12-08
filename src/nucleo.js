@@ -891,7 +891,7 @@ const RADAR_ = { centroX: 160, centroY: 152, radio: 112, separacionEtiquetas: 10
 // Hasta qué promedio llega cada zona del radar (los niveles de docs/INSTRUMENTO.md), de afuera hacia adentro.
 const ZONAS_RADAR_ = [[5, '#93D2C9'], [3.8, '#CDE9E5'], [2.5, '#F6FBFA']];
 // Color de cada dimensión y su versión oscura (la paleta de src/estilos.html).
-const COLORES_DIMENSION_ = [['#7BCDC1', '#0E5F55'], ['#D17EB2', '#6E2357'], ['#F2E616', '#6B5F00'], ['#27B2D9', '#0B4F66'], ['#E6665D', '#7A1E17']];
+const COLORES_DIMENSION_ = [['#2F7DD6', '#0B3A75'], ['#D17EB2', '#6E2357'], ['#F2E616', '#6B5F00'], ['#4CAF50', '#1B5E20'], ['#E6665D', '#7A1E17']];
 const VERDE_CEIBAL_ = '#00635D';
 const MORADO_ = '#5A2382';
 const NOMBRE_ARCHIVO_PERFIL_ = 'autodiagnostico-microbit.pdf';

@@ -64,7 +64,7 @@
 - Referencia: sitio micro:bit de Ceibal.
 - Tipografía Ceibal Mozaic (pedir archivos a Comunicación; en el prototipo, Figtree como reemplazo).
 - Colores: verde Ceibal `#00635D`, turquesa `#00A096`, verde micro:bit `#026902`, violeta `#5A2382`, fondo `#F9FAFB`, texto `#111111`.
-- Un color por dimensión: aqua `#7BCDC1`, rosa `#D17EB2`, amarillo `#F2E616`, celeste `#27B2D9`, coral `#E6665D`. En el formulario es una franja fina arriba de la tarjeta de cada dimensión; en el perfil, el encabezado de cada tarjeta.
+- Un color por dimensión: azul `#2F7DD6`, rosa `#D17EB2`, amarillo `#F2E616`, verde `#4CAF50`, coral `#E6665D` (cambiados el 08/12/2026: el aqua y el celeste anteriores se confundían entre sí y con el fondo verde del radar). En el formulario es una franja fina arriba de la tarjeta de cada dimensión; en el perfil, el encabezado de cada tarjeta.
 - Íconos de LEDs 5×5 por dimensión, solo en el perfil. Niveles con 1, 2 o 3 cuadraditos + texto, no solo color.
 - Falta el logo oficial.
 
