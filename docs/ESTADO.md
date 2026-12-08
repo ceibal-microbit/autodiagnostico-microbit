@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Última actualización: 04/11/2026 · versión de la app: **0.4.0** · tags en GitHub: `v0.1.0`, `v0.2.0`, `v0.3.0` (`v0.4.0` se crea al mergear este cierre).
+Última actualización: 19/11/2026 · versión de la app: **0.4.0** · tags en GitHub: `v0.1.0` a `v0.4.0`.
 
 Este archivo es el "pase de posta": resume dónde está el proyecto y qué se decidió conversando que todavía no figura en otro documento. Se actualiza al cerrar cada fase o cuando se toma una decisión nueva. Los documentos de referencia siguen siendo los de `CLAUDE.md`, en ese orden; si algo de acá contradice a `docs/DECISIONES.md`, manda `DECISIONES.md`.
 
@@ -12,13 +12,13 @@ Este archivo es el "pase de posta": resume dónde está el proyecto y qué se de
 | 2 — Núcleo con tests (v0.2.0) | Cerrada. Mergeada. |
 | 3 — Sheet y catálogo (v0.3.0) | Cerrada. Probada a mano con el Universo real en la Sheet de prueba. |
 | 4 — Web app (v0.4.0) | Cerrada. Probada a mano en un Android y en la Sheet de prueba. Falta repetir la prueba en un iPhone (fase 6). |
-| 5 — PDF y mail (v0.5.0) | **Próxima.** Diseño acordado: botones de PDF y mail en el perfil, a pedido del docente (ver `DECISIONES.md`). Sin programar. |
+| 5 — PDF (v0.5.0) | **En curso.** El botón "Descargar en PDF" está hecho y probado en un Android (falta un iPhone, fase 6). **Se decidió no mandar mails** y se sacó el permiso `script.send_mail`. Falta decidir qué pasa con el campo de correo y cómo se entera el equipo del tope por hora. |
 | 6 — Auditoría · 7 — Piloto | Pendientes. |
 
 **Qué existe hoy**
 - `src/nucleo.js`: puntajes y niveles, cédula, correo, protección contra fórmulas, normalización, limpieza del Universo, validación de envíos, macheo de texto libre. Tests en verde y CI de GitHub en verde.
 - `src/Catalogo.js` y `src/textos.js`: menú **Autodiagnóstico** en la Sheet con "Preparar planilla" y "Actualizar catálogo". Probado con el Universo real: 4047 centros, 157 filas repetidas sacadas, 2 descartadas por no tener departamento, 7 con observaciones.
-- `src/Codigo.js`, `src/index.html`, `src/app.html`, `src/buscador.html` y `src/estilos.html`: la web app (formulario, guardado y perfil en pantalla). Todavía no manda mails. `src/Correo.js` está vacío.
+- `src/Codigo.js`, `src/index.html`, `src/app.html`, `src/buscador.html` y `src/estilos.html`: la web app (formulario, guardado, perfil en pantalla). `src/Correo.js`: genera el PDF del perfil. No hay ningún servicio de correo. El orden de columnas de Respuestas cambió el 19/11/2026 (ver `docs/ARQUITECTURA.md`).
 
 ## Decisiones tomadas después de `DECISIONES.md`
 
@@ -42,14 +42,14 @@ Macheo
 - En la versión 1, "No encuentro mi centro" guarda el texto libre como `pendiente de revisión`. El macheo automático es una ayuda para revisar esos casos y **no corre al enviar**. Confirmado.
 
 Config
-- Mientras se prueba, los topes quedan al mínimo (ver `DECISIONES.md`, "Mails y topes"). Si un tope está vacío o no es válido, el servidor usa el mínimo. Antes del piloto hay que subirlos en Config.
+- Mientras se prueba, los topes quedan al mínimo (ver `DECISIONES.md`, "Topes de envíos"). Si un tope está vacío o no es válido, el servidor usa el mínimo. Antes del piloto hay que subirlos en Config.
 
 Versiones
 - `VERSION` sube a la nueva versión **al cerrar la fase**, después de la prueba real, no antes. El tag `vX.Y.Z` se crea después del merge.
 
 ## Qué sigue (fase 5)
 
-La lista completa está en `docs/PLAN.md`. Programar los botones de PDF y de mail del perfil, detrás de la llave `modo_mail`. Lo que falta decidir: qué pasa si alguien corrige un correo mal escrito y repite las mismas respuestas en 10 minutos.
+La lista completa está en `docs/PLAN.md`. Cerrar la fase 5 con el PDF. Decisiones abiertas: qué hacer con el campo de correo (y con su texto de ayuda, que promete un mail que no sale) y cómo se entera el equipo de que se llegó al tope por hora.
 
 Decidido en la fase 4: en Respuestas van a la vez el formato "Texto sin formato" y el apóstrofo; en la celda se ve el texto limpio y el apóstrofo queda en la barra de fórmulas.
 
@@ -58,7 +58,7 @@ Pendiente de fases posteriores que no hay que perder: las cuatro pruebas manuale
 ## Pendientes fuera del código
 Legal (consentimiento, plazo de conservación, registro ante la URCDP) · logo oficial y tipografía Ceibal Mozaic · links definitivos de la Guía y del Cuaderno de Actividades.
 
-Cuota de mails: la cuenta dedicada es **Workspace**. Según la documentación de Google son 1.500 destinatarios por día, y la cuota se renueva 24 horas después del primer envío, no a una hora fija. Las cuentas de prueba (*trial*) tienen límites menores. Falta confirmar el valor real en la cuenta durante la fase 5.
+Cuota de conversiones a PDF: Google tiene un límite diario y `descargarPerfil` no tiene tope propio (ver fase 6 del plan).
 
 ## Cómo trabajamos
 1. Una rama por tarea o fase.

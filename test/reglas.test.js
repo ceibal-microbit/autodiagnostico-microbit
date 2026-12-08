@@ -91,7 +91,6 @@ test('el manifiesto pide solo los permisos documentados', () => {
   const manifiesto = JSON.parse(fs.readFileSync(path.join(SRC, 'appsscript.json'), 'utf8'));
   assert.deepStrictEqual([...manifiesto.oauthScopes].sort(), [
     'https://www.googleapis.com/auth/script.container.ui',
-    'https://www.googleapis.com/auth/script.send_mail',
     'https://www.googleapis.com/auth/spreadsheets.currentonly',
   ]);
   assert.strictEqual(manifiesto.webapp.executeAs, 'USER_DEPLOYING');

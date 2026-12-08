@@ -5,7 +5,7 @@
 | Pieza | Dónde vive | Qué hace |
 | --- | --- | --- |
 | Página (`index.html` y parciales) | Navegador del docente | Pantallas, buscador de centros, validación amigable, muestra el perfil |
-| Código del servidor (`src/*.js`) | Apps Script, como la cuenta dedicada | Entrega la página y los datos, valida, calcula, guarda, genera PDF, manda mail |
+| Código del servidor (`src/*.js`) | Apps Script, como la cuenta dedicada | Entrega la página y los datos, valida, calcula, guarda, genera PDF |
 | Google Sheet | Unidad compartida del programa | Catálogo, textos, configuración y respuestas |
 
 El script está **vinculado** a la Sheet. Hay dos copias completas (Sheet + script): **prueba** y **producción**.
@@ -16,10 +16,10 @@ El script está **vinculado** a la Sheet. Hay dos copias completas (Sheet + scri
 2. La página llama a `obtenerDatosIniciales()` → recibe centros, textos y versión. La búsqueda de centros ocurre en el navegador, sin más llamadas.
 3. El docente completa y envía → la página llama a `guardarRespuesta(envio)`.
 4. El servidor valida, recalcula, aplica límites y escribe la fila (con bloqueo). Si es un reintento reciente o la cédula ya llegó a su límite del día, devuelve el perfil sin escribir.
-5. Devuelve el perfil → la página lo muestra, con dos botones: descargar en PDF y enviar por mail.
-6. Si el docente toca un botón, la página llama a `descargarPerfil(envio)` o a `enviarPerfilPorMail(envio)`.
+5. Devuelve el perfil → la página lo muestra, con un botón para descargarlo en PDF.
+6. Si el docente toca el botón, la página llama a `descargarPerfil(envio)`.
 
-La página llama al servidor con `google.script.run`. Solo hay cuatro funciones públicas; todo lo demás termina en guion bajo.
+La página llama al servidor con `google.script.run`. Solo hay tres funciones públicas además de `doGet`; todo lo demás termina en guion bajo.
 
 Mientras el docente completa el formulario, el avance se guarda en `sessionStorage`: queda solo en esa pestaña del navegador y se borra al enviar, al cerrarla o si tiene más de 6 horas. Sirve para no perder las respuestas si el celular recarga la página.
 
@@ -66,7 +66,7 @@ Devuelve `{ ok: true, perfil }` o `{ ok: false, mensaje }`, con un mensaje gené
 {
   dimensiones: [{ id: "d1", suma: 11, promedio: 3.67, nivel: "d" }, …],
   proximoPaso: ["d2"],                     // ids; vacío si todas son consolidadas
-  mailEnviado: true
+  mailEnviado: false                       // sin uso desde que no se mandan mails; pendiente de sacar del código
 }
 ```
 
@@ -75,10 +75,6 @@ Las reglas de validación están en `docs/SEGURIDAD.md`, sección 3.
 ### `descargarPerfil(envio)`
 
 Recibe el mismo `envio`, lo valida de nuevo y recalcula el perfil. Devuelve `{ ok: true, pdf, nombreArchivo }`, con el PDF en base64, o `{ ok: false, mensaje }`. No lee Respuestas ni escribe nada.
-
-### `enviarPerfilPorMail(envio)`
-
-Recibe el mismo `envio` y lo valida de nuevo. Devuelve siempre `{ ok: true, mensaje }` con el mismo texto, salvo un envío inválido, que devuelve `{ ok: false, mensaje }`. Con el bloqueo tomado, busca la fila de hoy con esa cédula y ese correo; si existe y lo permiten `modo_mail` y los topes, manda el mail y actualiza `mail_enviado` en esa fila.
 
 ## Pestañas de la Sheet
 
@@ -102,13 +98,13 @@ Claves sugeridas: `d1_observa`, `d1_f_texto`, `d1_f_rec`, `d1_d_texto`, …, `d5
 
 ### Config
 
-`max_envios_cedula_dia` (3) · `max_mails_destino_dia` (1) · `max_envios_hora` (20 mientras se prueba) · `max_mails_hora` (10) · `max_mails_dia` (20) · `segundos_minimos` (60) · `correo_equipo_alertas` · `modo_mail` (`apagado`) · `correos_de_prueba`.
+`max_envios_cedula_dia` (3) · `max_envios_hora` (20 mientras se prueba) · `segundos_minimos` (60) · `correo_equipo_alertas` · (en desuso, pendientes de sacar: `max_mails_destino_dia`, `max_mails_hora`, `max_mails_dia`, `modo_mail`, `correos_de_prueba`).
 
-Columnas de la pestaña: `clave` · `valor` · `descripcion`. "Preparar planilla" las carga con esos valores iniciales; `correo_equipo_alertas` y `correos_de_prueba` salen vacíos hasta que el equipo los complete. Si `max_envios_hora` o los topes de mails están vacíos, el servidor usa los valores mínimos de prueba, nunca "sin límite". `modo_mail`, `correos_de_prueba` y `correo_equipo_alertas` se usan desde la fase 5.
+Columnas de la pestaña: `clave` · `valor` · `descripcion`. "Preparar planilla" las carga con esos valores iniciales; `correo_equipo_alertas` y `correos_de_prueba` salen vacíos hasta que el equipo los complete. Si `max_envios_hora` está vacío, el servidor usa los valores mínimos de prueba, nunca "sin límite". Las llaves de mails no se usan en la versión 1.
 
 ### Respuestas
 
-`centro_texto` · `centro_codigo` · `origen_macheo` (`elegido por docente`, `pendiente de revisión`, `automático`, `revisado manualmente`) · `departamento` · `localidad` · `subsistema` · `nombre` · `cedula` · `email` · `fecha_hora` · `ctx_1`…`ctx_3` · `d1_i1`…`d5_i3` · `d1_suma`…`d5_suma` · `d1_nivel`…`d5_nivel` · `mail_enviado` · `version_app` · `version_instrumento` — mail_enviado: (`no` al guardar; `sí` o `límite` según lo que pase si el docente pide el mail).
+`centro_texto` · `centro_codigo` · `origen_macheo` (`elegido por docente`, `pendiente de revisión`, `automático`, `revisado manualmente`) · `departamento` · `localidad` · `subsistema` · `nombre` · `cedula` · `email` · `fecha_hora` · `ctx_1`…`ctx_3` · `d1_i1`…`d5_i3` · `d1_suma`…`d5_suma` · `d1_nivel`…`d5_nivel` · `mail_enviado` · `version_app` · `version_instrumento` — `mail_enviado` está en desuso (siempre `no`; pendiente de sacar del código sin romper el orden de columnas).
 
 Las columnas de texto libre (`nombre`, `cedula`, `email`, `localidad`, `centro_texto`) y las de versión (`version_app`, `version_instrumento`) tienen formato "Texto sin formato" (la cédula también, para no perder el cero inicial; se guarda siempre con 8 dígitos). El correo se guarda en minúsculas.
 
@@ -117,10 +113,9 @@ Las columnas de texto libre (`nombre`, `cedula`, `email`, `localidad`, `centro_t
 | Scope | Para qué |
 | --- | --- |
 | `spreadsheets.currentonly` | Leer y escribir **solo** la Sheet vinculada |
-| `script.send_mail` | Mandar el perfil por mail |
 | `script.container.ui` | Agregar el menú a la Sheet |
 
-El PDF se genera con `Utilities.newBlob(html, 'text/html').getAs('application/pdf')`, que no requiere Drive. Si en la fase 5 resultara necesario un permiso más, se consulta antes de agregarlo.
+No hay permiso de correo ni de Drive: la versión 1 no manda mails (decidido el 19/11/2026, ver `docs/DECISIONES.md`). El PDF se genera con `Utilities.newBlob(html, 'text/html').getAs('application/pdf')`, que no requiere Drive. Si en la fase 5 resultara necesario un permiso más, se consulta antes de agregarlo.
 
 Configuración de la web app: ejecutar como quien implementa (`USER_DEPLOYING`) y acceso para cualquier persona sin iniciar sesión (`ANYONE_ANONYMOUS`).
 
@@ -138,4 +133,3 @@ Configuración de la web app: ejecutar como quien implementa (`USER_DEPLOYING`) 
 Según la documentación de Google (consultada el 04/11/2026):
 - Unos 6 minutos por ejecución.
 - 30 ejecuciones simultáneas por usuario.
-- Una cuota diaria de destinatarios de mail: 100 en Gmail común y 1.500 en Workspace (la cuenta dedicada es Workspace paga). Se renueva 24 horas después del primer envío, no a una hora fija.

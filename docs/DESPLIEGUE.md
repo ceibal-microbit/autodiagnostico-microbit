@@ -1,6 +1,6 @@
 # Despliegue con clasp
 
-Lo hace **solo una persona** (Santi), nunca Claude Code. Siempre con la **cuenta dedicada del programa**, nunca con la cuenta laboral personal.
+Desde el 08/12/2026 lo hace Claude Code, salvo `clasp login` y las pruebas en el navegador, que son de Santi. Siempre con la **cuenta dedicada del programa**, nunca con la cuenta laboral personal. Claude nunca lee `.clasprc.json`.
 
 Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no existe, `clasp --help` muestra los de tu versión.
 
@@ -26,7 +26,7 @@ Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no e
    ```
    Si pregunta si sobrescribir el manifiesto, respondé que sí. `clasp push` reemplaza todo el proyecto con lo que hay en `src/`.
 8. **Implementar por primera vez** (en el editor, una sola vez): *Implementar → Nueva implementación* → tipo *Aplicación web* → descripción `v0.1.0` → Ejecutar como: *Yo* → Quién tiene acceso: *Cualquier persona* → *Implementar*.
-   - Google pide autorizar. **Revisá que la lista tenga solo** ver y administrar la hoja de cálculo vinculada, enviar correo en tu nombre y mostrar contenido en Google Sheets. Si pide algo más, no aceptes y consultá.
+   - Google pide autorizar. **Revisá que la lista tenga solo** ver y administrar la hoja de cálculo vinculada y mostrar contenido en Google Sheets. Si pide algo más, no aceptes y consultá.
    - Anotá el **ID de implementación** y la **URL** en `.clasp.prueba.json`, en los campos `_deploymentId` y `_url`. Son notas tuyas: clasp las ignora.
 9. **Cerrar sesión:**
    ```
@@ -44,10 +44,9 @@ Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no e
 2. Subir a **prueba** y probar:
    ```
    npm run entorno:prueba
-   clasp login
    clasp push
    ```
-   Probá con la URL de pruebas del editor (*Implementar → Probar implementaciones*, termina en `/dev`). Solo la ven quienes editan el script.
+   Si la sesión de clasp venció, Santi corre `clasp login` con la cuenta dedicada. Probá con la URL de pruebas del editor (*Implementar → Probar implementaciones*, termina en `/dev`). Solo la ven quienes editan el script.
 3. Publicar la versión en prueba, manteniendo la misma URL:
    ```
    clasp deploy -i <ID de implementación> -d "vX.Y.Z"

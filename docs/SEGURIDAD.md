@@ -6,16 +6,16 @@ La web app no se publica para docentes hasta que todos los puntos estén tildado
 
 - [ ] El proyecto de Apps Script y la Sheet están en la unidad compartida del programa.
 - [ ] La cuenta dueña y la que publica es la cuenta dedicada del programa, con acceso solo a la carpeta del autodiagnóstico.
-- [ ] `src/appsscript.json` declara solo los scopes de `docs/ARQUITECTURA.md`: `spreadsheets.currentonly`, `script.send_mail`, `script.container.ui`.
+- [ ] `src/appsscript.json` declara solo los scopes de `docs/ARQUITECTURA.md`: `spreadsheets.currentonly`, `script.container.ui` (sin permiso de correo ni de Drive).
 - [ ] Web app: ejecutar como quien implementa, acceso para cualquier persona.
 - [ ] Hay una lista de quiénes editan el script y la Sheet (2 o 3 personas como máximo).
 - [ ] El resto del equipo accede con permiso de lectura.
 - [ ] La cuenta dedicada tiene verificación en dos pasos.
-- [ ] clasp: lo ejecuta solo una persona; `clasp logout` al terminar cada despliegue; Claude Code tiene clasp bloqueado.
+- [ ] clasp: `clasp login` solo lo hace Santi y está bloqueado para Claude Code; Claude puede correr `push` y `deploy` (prueba antes que producción, con tests en verde y agentes pasados); nadie lee `.clasprc.json`; `clasp logout` al terminar cada despliegue.
 
 ## 2. Funciones expuestas
 
-- [ ] Solo `doGet`, `obtenerDatosIniciales`, `guardarRespuesta`, `descargarPerfil`, `enviarPerfilPorMail` y `onOpen` (que solo arma el menú) son públicas; todas las demás terminan en guion bajo. Lo controla `test/reglas.test.js`.
+- [ ] Solo `doGet`, `obtenerDatosIniciales`, `guardarRespuesta`, `descargarPerfil` y `onOpen` (que solo arma el menú) son públicas; todas las demás terminan en guion bajo. Lo controla `test/reglas.test.js`.
 - [ ] Las funciones de mantenimiento solo se ejecutan desde el menú de la Sheet o el editor.
 - [ ] `obtenerDatosIniciales` devuelve solo las columnas que el buscador necesita.
 - [ ] Ninguna función pública devuelve filas de Respuestas ni confirma si una cédula ya respondió.
@@ -53,27 +53,20 @@ Los valores salen de la pestaña Config y se ajustan después del piloto.
 
 - [ ] Máximo 3 envíos guardados por cédula por día; desde el 4.º se ve el perfil y no se guarda, para no revelar si esa cédula ya respondió.
 - [ ] Un reintento con la misma cédula y las mismas respuestas en 10 minutos no suma otra fila.
-- [ ] Un mail solo sale si el docente lo pide y hay una fila guardada hoy con esa cédula y ese correo.
-- [ ] Máximo 1 mail por día a la misma dirección, contando el correo sin la parte `+...`.
-- [ ] `enviarPerfilPorMail` responde siempre lo mismo a un envío válido: no revela si la dirección ya recibió algo ni si hay una fila guardada.
-- [ ] Tope general de envíos por hora; al superarlo, mensaje de "intentá más tarde" y aviso al equipo.
+- [ ] La versión 1 no manda mails (decidido el 19/11/2026, ver `docs/DECISIONES.md`). El manifiesto no pide permiso de correo y un test controla que ningún archivo use un servicio de correo.
+- [ ] Tope general de envíos por hora; al superarlo, mensaje de "intentá más tarde". El aviso al equipo está por decidir (sin permiso de correo no puede ser por mail).
 - [ ] Campo trampa invisible: si viene completo, se descarta sin aviso.
 - [ ] Se descartan envíos hechos en menos de 60 segundos desde que se abrió la página. La hora de apertura sale del servidor, para no perjudicar a un celular con el reloj mal; un atacante puede falsificarla, así que este filtro solo frena a robots simples.
-- [ ] Tope global de mails por hora y por día, además del límite por dirección.
-- [ ] Llave `modo_mail` en Config: con `apagado`, vacío o cualquier valor no reconocido no sale ningún mail; con `solo_lista` salen solo a `correos_de_prueba`; `activo` se usa recién en el piloto.
-- [ ] Un solo lugar del código manda mails, y un test lo controla.
-- [ ] Cuota diaria de mails confirmada; si se alcanza, el docente igual ve su perfil.
+- [ ] Cuota diaria de conversiones a PDF: si se alcanza, el docente igual ve su perfil.
 - [ ] Plan B documentado: captcha si aparece abuso.
 
 ## 6. Lo que se muestra y se envía
 
 - [ ] La página escapa el texto ingresado antes de mostrarlo.
-- [ ] El PDF y el mail escapan nombre y centro.
-- [ ] El mail no incluye la cédula.
-- [ ] Asunto y remitente fijos.
+- [ ] El PDF escapa nombre y centro.
 - [ ] La respuesta de `guardarRespuesta` contiene solo el perfil de ese envío, y `descargarPerfil` devuelve solo el PDF armado con ese mismo envío.
 - [ ] El avance guardado en el navegador queda solo en esa pestaña, se borra al enviar y se descarta si tiene más de 6 horas.
-- [ ] Los textos de la pestaña Textos los edita el equipo, pero se tratan como no confiables: en la página se muestran solo con `textContent` o `createTextNode` (nunca `innerHTML` ni `<?!=`); en el PDF y el mail se escapan `& < > " '`. Test con `<img src=x onerror=alert(1)>` en un texto.
+- [ ] Los textos de la pestaña Textos los edita el equipo, pero se tratan como no confiables: en la página se muestran solo con `textContent` o `createTextNode` (nunca `innerHTML` ni `<?!=`); en el PDF se escapan `& < > " '`. Test con `<img src=x onerror=alert(1)>` en un texto.
 - [ ] La página pública no muestra el nombre de la planilla ("Planilla vinculada…" de la fase 1): sacarlo antes de publicar.
 
 ## 7. Datos personales
@@ -102,14 +95,11 @@ Los valores salen de la pestaña Config y se ajustan después del piloto.
 | Fuera de escala | Afirmación con valor 7 o -1 desde la consola | Rechazado, nada se guarda |
 | Centro inventado | Código inexistente | Rechazado |
 | Texto enorme | Nombre de 50.000 caracteres | Rechazado |
-| HTML en el nombre | `<b>Hola</b><img src=x onerror=alert(1)>` | Texto plano en pantalla, PDF y mail |
+| HTML en el nombre | `<b>Hola</b><img src=x onerror=alert(1)>` | Texto plano en pantalla y en el PDF |
 | Envíos repetidos | 5 envíos con la misma cédula y respuestas distintas | Todos ven su perfil; en la Sheet quedan 3 filas |
 | Reintento | 2 envíos seguidos con la misma cédula y las mismas respuestas | Los 2 ven su perfil; en la Sheet queda 1 fila |
 | Tope por hora lleno | Con `max_envios_hora` alcanzado, un envío con una cédula en su límite y otro con una cédula sin usar | Los 2 reciben el mismo mensaje de "intentá más tarde" |
-| Mails cerrados | Con `modo_mail` en `apagado`, un envío con un correo propio | No llega ningún mail; `mail_enviado` queda en `no` |
-| Solo la lista | Con `modo_mail` en `solo_lista`, un envío con un correo propio que no está en `correos_de_prueba` | No llega ningún mail |
-| Mail a terceros | Con `modo_mail` en `solo_lista`, tocar "Enviar por mail" en 3 envíos con respuestas distintas y el mismo correo de `correos_de_prueba` | Llega 1 mail |
-| Mail sin fila | Llamar a `enviarPerfilPorMail` desde la consola con datos válidos que no se guardaron | No llega ningún mail y el aviso es el mismo |
+| Permisos | Abrir el manifiesto y la pantalla de autorización de Google | Solo la Sheet vinculada y el menú; sin Drive ni correo |
 | Robot rápido | Envío a los 10 segundos | Descartado |
 | Campo trampa | Completar el campo oculto | Descartado |
 | Acceso a la Sheet | Abrir su link con una cuenta ajena al equipo | Acceso denegado |
