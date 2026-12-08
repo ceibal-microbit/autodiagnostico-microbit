@@ -21,7 +21,10 @@ function doGet() {
   plantilla.version = VERSION;
   return plantilla.evaluate()
     .setTitle('Autodiagnóstico docente micro:bit')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1')
+    // Permite que otra página muestre esta (iframe). Sin esto Apps Script se rehúsa a aparecer adentro de otro sitio.
+    // Riesgo aceptado (clickjacking): ver docs/SEGURIDAD.md, sección 6, y docs/DECISIONES.md, "Enmarcado de la página".
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }
 
 /**

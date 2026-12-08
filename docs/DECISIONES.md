@@ -82,6 +82,13 @@
 - Comunicación: logo oficial y archivos de la tipografía Ceibal Mozaic.
 - Links definitivos de la Guía y del Cuaderno de Actividades.
 
+## Enmarcado de la página
+
+- **`doGet` permite que otra página muestre la app dentro de un iframe (`ALLOWALL`), decidido el 08/12/2026.** Se probó sin ese permiso (versión de prueba 15) y el iframe no funciona: Apps Script se niega a aparecer adentro de otro sitio.
+- **Por qué:** Google pone un cartel gris arriba de las web apps (el aviso "esta aplicación fue creada por un usuario de Google Apps Script") a quienes entran sin una cuenta del dominio `@ceibal`. Dentro de un iframe el cartel no aparece (probado en computadora y en Chrome de Android, con la versión de prueba). Google no documenta ese comportamiento y puede cambiarlo.
+- **Riesgo aceptado:** clickjacking (ver `docs/SEGURIDAD.md`, sección 6).
+- **Cómo se va a usar el enmarcado todavía no está decidido.** Se probaron Google Sites y una página propia con un iframe, pero no se eligió ninguna ni una dirección para los docentes. Mientras no se decida, la dirección directa de Apps Script sigue siendo la válida y sigue mostrando el cartel. Plan B si el iframe deja de servir: página estática con Apps Script solo como API (3 a 6 días de trabajo aproximados; cambiaría la regla 4 de `CLAUDE.md`).
+
 ## Topes de envíos (los mails quedaron sin efecto)
 
 - **La versión 1 no manda mails (decidido el 19/11/2026).** Se saca el permiso `script.send_mail` del manifiesto: el script solo puede leer y escribir su propia Sheet, sin Drive ni correo. El docente descarga su perfil en PDF. Lo de más abajo sobre mails, `modo_mail` y topes de mails queda **sin efecto** hasta que se decida volver a mandar mails; sigue escrito como referencia. Falta decidir qué hacer con el campo de correo (hoy obligatorio) y limpiar `docs/PLAN.md`, `docs/SEGURIDAD.md` y `docs/ESTADO.md`.

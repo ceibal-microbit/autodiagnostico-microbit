@@ -67,6 +67,7 @@ Los valores salen de la pestaña Config y se ajustan después del piloto.
 - [ ] La respuesta de `guardarRespuesta` contiene solo el perfil de ese envío, y `descargarPerfil` devuelve solo el PDF armado con ese mismo envío.
 - [ ] El avance guardado en el navegador queda solo en esa pestaña, se borra al enviar y se descarta si tiene más de 6 horas.
 - [ ] Los textos de la pestaña Textos los edita el equipo, pero se tratan como no confiables: en la página se muestran solo con `textContent` o `createTextNode` (nunca `innerHTML` ni `<?!=`); en el PDF se escapan `& < > " '`. Test con `<img src=x onerror=alert(1)>` en un texto.
+- [ ] **Enmarcado permitido (riesgo aceptado el 08/12/2026):** `doGet` usa `XFrameOptionsMode.ALLOWALL`, así que cualquier sitio puede mostrar la página dentro de un iframe. El riesgo es clickjacking: alguien podría enmarcar el formulario en una página engañosa. Lo que queda es suplantación visual: engañar a un docente para que cargue sus propios datos en una página que parece de otro. Se acepta porque la página no tiene sesión (el acceso es anónimo, no hay cookies que abusar) ni acciones privilegiadas, el servidor valida y recalcula todo y los topes de `guardarRespuesta` valen igual venga el envío de donde venga. Lo controla `test/codigo.test.js`. Si algún día se deja de enmarcar la página, sacar esa línea.
 - [ ] La página pública no muestra el nombre de la planilla ("Planilla vinculada…" de la fase 1): sacarlo antes de publicar.
 
 ## 7. Datos personales

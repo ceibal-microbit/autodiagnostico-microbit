@@ -57,10 +57,11 @@ function entorno({ config = {}, bloqueoDisponible = true, respuestas = [], centr
       }),
     },
     HtmlService: {
+      XFrameOptionsMode: { ALLOWALL: 'ALLOWALL', DEFAULT: 'DEFAULT' },
       createTemplateFromFile: nombre => ({
         nombre,
         evaluate() {
-          const salida = { plantilla: this, setTitle(t) { salida.titulo = t; return salida; }, addMetaTag(a, b) { salida.meta = [a, b]; return salida; } };
+          const salida = { plantilla: this, setTitle(t) { salida.titulo = t; return salida; }, addMetaTag(a, b) { salida.meta = [a, b]; return salida; }, setXFrameOptionsMode(m) { salida.marcos = m; return salida; } };
           return salida;
         },
       }),
@@ -93,6 +94,10 @@ test('doGet arma la página sin el nombre de la planilla y con viewport para cel
   assert.strictEqual(salida.plantilla.version, n.VERSION);
   assert.strictEqual(salida.plantilla.planilla, undefined);
   assert.deepStrictEqual(salida.meta, ['viewport', 'width=device-width, initial-scale=1']);
+});
+
+test('doGet permite que otra página enmarque la app (riesgo aceptado en docs/SEGURIDAD.md)', () => {
+  assert.strictEqual(entorno().doGet().marcos, 'ALLOWALL');
 });
 
 test('obtenerDatosIniciales devuelve solo las columnas del buscador, los textos y la hora del servidor', () => {
