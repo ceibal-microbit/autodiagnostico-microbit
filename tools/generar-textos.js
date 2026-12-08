@@ -38,6 +38,8 @@ function parsearInstrumento(md) {
     else if (seccion.startsWith('Preguntas de contexto') && textoCita && !t.ctx_intro) t.ctx_intro = textoCita;
     else if (seccion === 'Afirmaciones') {
       if (textoCita && !t.afirmaciones_intro) t.afirmaciones_intro = textoCita;
+      const corto = /^\*\*Nombre corto \(etiqueta del radar\):\*\* (.+)$/.exec(linea);
+      if (corto && dim) t[`${dim}_corto`] = corto[1].trim();
       const observa = /^\*\*Qué observa:\*\* (.+)$/.exec(linea);
       if (observa && dim) t[`${dim}_observa`] = observa[1].trim();
     } else if (seccion.startsWith('Puntaje')) {
@@ -71,7 +73,7 @@ function parsearInstrumento(md) {
 function ordenar(t) {
   const orden = ['intro_1', 'intro_2', 'ctx_intro', 'afirmaciones_intro'];
   for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) {
-    orden.push(`${d}_nombre`, `${d}_observa`);
+    orden.push(`${d}_nombre`, `${d}_corto`, `${d}_observa`);
     for (const n of ['f', 'd', 'c']) orden.push(`${d}_${n}_texto`, `${d}_${n}_rec`);
   }
   orden.push('rec_rotulo_f', 'rec_rotulo_d', 'rec_rotulo_c', 'proximo_paso_todas_consolidadas', 'cierre_titulo', 'cierre_1', 'cierre_2');

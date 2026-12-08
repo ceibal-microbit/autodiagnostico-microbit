@@ -20,7 +20,7 @@ test('están todas las claves de docs/ARQUITECTURA.md y ninguna está vacía', (
   const claves = ['intro_1', 'intro_2', 'cierre_titulo', 'cierre_1', 'cierre_2', 'ctx_intro', 'afirmaciones_intro',
     'rec_rotulo_f', 'rec_rotulo_d', 'rec_rotulo_c', 'proximo_paso_todas_consolidadas'];
   for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) {
-    claves.push(`${d}_nombre`, `${d}_observa`);
+    claves.push(`${d}_nombre`, `${d}_corto`, `${d}_observa`);
     for (const nivel of ['f', 'd', 'c']) claves.push(`${d}_${nivel}_texto`, `${d}_${nivel}_rec`);
   }
   assert.deepStrictEqual(Object.keys(TEXTOS_INICIALES_).sort(), claves.sort());

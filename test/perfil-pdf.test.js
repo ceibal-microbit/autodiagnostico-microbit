@@ -64,7 +64,7 @@ test('el HTML del perfil trae el radar, las cinco dimensiones con nivel y promed
   assert.ok(html.includes('Ana, este es el resultado'));
   assert.ok(html.includes('Ana Pérez · Escuela de prueba · 05/11/2026'));
   datos.perfil.dimensiones.forEach((d, i) => {
-    assert.ok(html.includes(`${i + 1}. ${TEXTOS_INICIALES_[d.id + '_nombre']}`), d.id);
+    assert.ok(html.includes(TEXTOS_INICIALES_[d.id + '_nombre']), d.id);
     assert.ok(html.includes(n.escaparHtml_(TEXTOS_INICIALES_[`${d.id}_${d.nivel}_texto`])), d.id + ' texto');
     assert.ok(html.includes(n.formatearPromedio_(d.suma)), d.id + ' promedio');
   });
@@ -89,6 +89,16 @@ test('las franjas de color son SVG: la de arriba, una por dimensión con su colo
   assert.ok(!n.armarHtmlPerfil_(datosDe(), 'Escuela', textos, OPCIONES).includes('<img'));
 });
 
+test('el nombre corto de las puntas del radar se escapa, y si falta se usa el nombre largo', () => {
+  const textos = Object.assign({}, TEXTOS_INICIALES_, { d1_corto: ATAQUE });
+  const html = n.armarHtmlPerfil_(datosDe(), 'Escuela', textos, OPCIONES);
+  assert.ok(!html.includes('<img'));
+  const sinCortos = Object.assign({}, TEXTOS_INICIALES_);
+  for (const d of ['d1', 'd2', 'd3', 'd4', 'd5']) delete sinCortos[d + '_corto'];
+  const conRespaldo = n.armarHtmlPerfil_(datosDe(), 'Escuela', sinCortos, OPCIONES);
+  assert.ok(conRespaldo.includes('>Autonomía<'), 'sin d1_corto, usa d1_nombre partido en renglones');
+});
+
 test('el cierre y la recomendación se marcan con una barra de color a la izquierda, que el conversor sí dibuja', () => {
   const html = n.armarHtmlPerfil_(datosDe(), 'Escuela', TEXTOS_INICIALES_, OPCIONES);
   assert.ok(html.includes('border-left:6px solid #5A2382'));
@@ -103,7 +113,7 @@ test('una clave que falta en Textos no rompe el perfil ni escribe "undefined"', 
 
 // --- Radar ---
 
-const NOMBRES = ['puntoDelRadar', 'distanciaDePromedio', 'puntosDelRadar', 'RADAR', 'ZONAS_RADAR'];
+const NOMBRES = ['puntoDelRadar', 'distanciaDePromedio', 'puntosDelRadar', 'RADAR', 'ZONAS_RADAR', 'partirEtiquetaRadar', 'posicionEtiquetaRadar'];
 const b = vm.runInContext(`${scriptDe(leer('buscador.html'))}\n;({ ${NOMBRES.join(', ')} })`, vm.createContext({}));
 
 test('el radar del PDF y el de la página dibujan los mismos puntos', () => {
@@ -114,14 +124,45 @@ test('el radar del PDF y el de la página dibujan los mismos puntos', () => {
   }
   for (let i = 0; i < 5; i++) for (const d of [0, 50, 112, 129]) assert.deepStrictEqual(n.puntoDelRadar_(i, d), Array.from(b.puntoDelRadar(i, d)));
   for (const p of [1, 2.5, 3.8, 5]) assert.strictEqual(n.distanciaDePromedio_(p), b.distanciaDePromedio(p));
+  for (let i = 0; i < 5; i++) for (const renglones of [1, 2]) {
+    assert.deepStrictEqual(n.posicionEtiquetaRadar_(i, renglones), JSON.parse(JSON.stringify(b.posicionEtiquetaRadar(i, renglones))));
+  }
+  for (const nombre of ['Uso', 'Uso pedagógico', 'Apropiación pedagógica', 'Una dos tres', '']) {
+    assert.deepStrictEqual(n.partirEtiquetaRadar_(nombre), Array.from(b.partirEtiquetaRadar(nombre)));
+  }
+});
+
+test('las etiquetas del radar parten el nombre corto en dos renglones', () => {
+  assert.deepStrictEqual(n.partirEtiquetaRadar_('Autonomía técnica'), ['Autonomía', 'técnica']);
+  assert.deepStrictEqual(n.partirEtiquetaRadar_('Uso'), ['Uso']);
+  assert.deepStrictEqual(n.partirEtiquetaRadar_('  '), []);
+});
+
+test('cada etiqueta queda del lado de su punta y entera dentro del dibujo (viewBox -48 0 416 300)', () => {
+  const ANCHO_LETRA = 7.3; // 13 px en negrita, con margen
+  const nombres = ['Autonomía técnica', 'Uso pedagógico', 'Apropiación pedagógica', 'Cultura tecnológica', 'Trabajo colaborativo'];
+  nombres.forEach((nombre, i) => {
+    const renglones = n.partirEtiquetaRadar_(nombre);
+    const pos = n.posicionEtiquetaRadar_(i, renglones.length);
+    const ancho = Math.max(...renglones.map(r => r.length)) * ANCHO_LETRA;
+    const izquierda = pos.ancla === 'end' ? pos.x - ancho : pos.ancla === 'middle' ? pos.x - ancho / 2 : pos.x;
+    assert.ok(izquierda >= -48 && izquierda + ancho <= 368, `${nombre}: ${izquierda} a ${izquierda + ancho}`);
+    assert.ok(pos.y - 12 >= 0 && pos.y + (renglones.length - 1) * 13 <= 300, `${nombre}: alto ${pos.y}`);
+  });
+  assert.strictEqual(n.posicionEtiquetaRadar_(0, 2).ancla, 'middle');
+  assert.strictEqual(n.posicionEtiquetaRadar_(1, 2).ancla, 'start');
+  assert.strictEqual(n.posicionEtiquetaRadar_(4, 2).ancla, 'end');
 });
 
 test('el SVG del radar tiene tamaño fijo y sus colores en cada elemento, sin clases de CSS', () => {
-  const svg = n.armarRadarSvg_(datosDe().perfil.dimensiones);
-  assert.match(svg, /^<svg [^>]*width="320" height="300"/);
+  const etiquetas = ['Autonomía técnica', 'Uso pedagógico', 'Apropiación pedagógica', 'Cultura tecnológica', 'Trabajo colaborativo'];
+  const svg = n.armarRadarSvg_(datosDe().perfil.dimensiones, etiquetas);
+  assert.match(svg, /^<svg [^>]*width="416" height="300"/);
   assert.ok(!svg.includes('class='));
   assert.strictEqual((svg.match(/<circle/g) || []).length, 5);
-  assert.strictEqual((svg.match(/<text/g) || []).length, 5);
+  assert.strictEqual((svg.match(/<text/g) || []).length, 10, 'dos renglones por dimensión');
+  assert.ok(svg.includes('>Autonomía<') && svg.includes('>técnica<'));
+  assert.ok(!/fill-opacity/.test(svg), 'la forma no lleva sombreado');
 });
 
 // --- nombreDeCentroParaPerfil_ ---

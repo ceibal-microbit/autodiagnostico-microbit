@@ -239,8 +239,8 @@ test('radar: cada puntaje posible cae en la zona de su nivel, así el dibujo no 
   }
 });
 
-test('radar: el dibujo entra en el espacio reservado, también los números de cada punta', () => {
-  const distancia = b.RADAR.radio + b.RADAR.separacionNumeros;
+test('radar: el dibujo entra en el espacio reservado, también el punto donde arrancan las etiquetas de cada punta', () => {
+  const distancia = b.RADAR.radio + b.RADAR.separacionEtiquetas;
   for (let i = 0; i < 5; i++) {
     const [x, y] = b.puntoDelRadar(i, distancia);
     assert.ok(x > 8 && x < 312 && y > 8 && y < 292, `punta ${i + 1}: ${x}, ${y}`);

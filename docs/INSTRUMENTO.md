@@ -41,6 +41,7 @@ Se guarda el número de opción elegida (1 = primera opción).
 Escala: 1 Nada · 2 Poco · 3 En parte · 4 Bastante · 5 Mucho.
 
 ### d1 — Autonomía técnica
+**Nombre corto (etiqueta del radar):** Autonomía técnica
 1. Puedo crear o modificar programas en MakeCode para utilizarlos con micro:bit sin necesitar apoyo permanente de otra persona.
 2. Cuando surge una dificultad técnica durante una actividad con micro:bit puedo identificar posibles causas y buscar una solución.
 3. Me siento capaz de explorar nuevas funciones, componentes o posibilidades de micro:bit por mi cuenta.
@@ -48,6 +49,7 @@ Escala: 1 Nada · 2 Poco · 3 En parte · 4 Bastante · 5 Mucho.
 **Qué observa:** Tu nivel de confianza y autonomía para utilizar la tecnología, resolver dificultades y explorar nuevas posibilidades.
 
 ### d2 — Uso pedagógico
+**Nombre corto (etiqueta del radar):** Uso pedagógico
 4. Integro micro:bit en actividades vinculadas con objetivos de aprendizaje de mi área o nivel.
 5. Puedo adaptar o diseñar actividades con micro:bit de acuerdo con las necesidades de mis estudiantes.
 6. Utilizo micro:bit como parte de secuencias, proyectos o experiencias de aprendizaje y no únicamente como una actividad puntual.
@@ -55,6 +57,7 @@ Escala: 1 Nada · 2 Poco · 3 En parte · 4 Bastante · 5 Mucho.
 **Qué observa:** En qué medida micro:bit está integrada a tus propuestas de enseñanza y vinculada con intenciones pedagógicas concretas.
 
 ### d3 — Apropiación pedagógica y condiciones para el uso
+**Nombre corto (etiqueta del radar):** Apropiación pedagógica
 7. Encuentro oportunidades dentro de mi planificación para incorporar actividades con micro:bit.
 8. Me siento seguro/a al implementar actividades con micro:bit frente a mis estudiantes, incluso cuando pueden surgir situaciones imprevistas.
 9. Puedo seleccionar o adaptar propuestas con micro:bit sin depender exclusivamente de actividades ya diseñadas por otras personas.
@@ -62,6 +65,7 @@ Escala: 1 Nada · 2 Poco · 3 En parte · 4 Bastante · 5 Mucho.
 **Qué observa:** En qué medida lográs incorporar micro:bit a tu práctica con confianza, flexibilidad y capacidad para tomar decisiones pedagógicas propias.
 
 ### d4 — Cultura tecnológica vinculada a micro:bit en el centro educativo
+**Nombre corto (etiqueta del radar):** Cultura tecnológica
 10. En mi centro educativo conozco cómo acceder a las placas micro:bit y otros recursos disponibles para utilizarlas.
 11. En mi centro existen condiciones que facilitan la incorporación de micro:bit en las propuestas de aula.
 12. El uso de micro:bit es conocido, compartido o promovido entre distintos docentes de mi centro educativo.
@@ -69,6 +73,7 @@ Escala: 1 Nada · 2 Poco · 3 En parte · 4 Bastante · 5 Mucho.
 **Qué observa:** Las condiciones del centro educativo para facilitar el acceso, la circulación y el uso sostenido de micro:bit.
 
 ### d5 — Trabajo colaborativo e interdisciplinario
+**Nombre corto (etiqueta del radar):** Trabajo colaborativo
 13. Existe un intercambio de ideas, experiencias o recursos sobre micro:bit con otros docentes.
 14. He trabajado o me siento en condiciones de trabajar con otros docentes en propuestas que integren micro:bit.
 15. Identifico posibilidades de conectar el uso de micro:bit con diferentes áreas, asignaturas o campos de conocimiento.

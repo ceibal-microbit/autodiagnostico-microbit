@@ -270,7 +270,7 @@ function buscarCentros(candidatos, consulta) {
 
 /* ---------- Radar del perfil ---------- */
 
-var RADAR = { centroX: 160, centroY: 152, radio: 112, separacionNumeros: 17 };
+var RADAR = { centroX: 160, centroY: 152, radio: 112, separacionEtiquetas: 10, interlineadoEtiquetas: 13 };
 // Las zonas del radar son los niveles de docs/INSTRUMENTO.md: hasta qué promedio llega cada una, de afuera hacia adentro.
 var ZONAS_RADAR = [[5, 'c'], [3.8, 'd'], [2.5, 'f']];
 
@@ -283,6 +283,28 @@ function puntoDelRadar(i, distancia) {
 /** Distancia al centro de un promedio: 1 queda en el centro y 5 en el borde. */
 function distanciaDePromedio(promedio) {
   return (promedio - 1) / 4 * RADAR.radio;
+}
+
+/** Parte el nombre corto de una dimensión en hasta dos renglones, por la mitad de las palabras. */
+function partirEtiquetaRadar(nombre) {
+  var palabras = String(nombre).trim().split(/\s+/).filter(Boolean);
+  if (palabras.length < 2) return palabras;
+  var corte = Math.ceil(palabras.length / 2);
+  return [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')];
+}
+
+/** Dónde va la etiqueta de la dimensión i: x, y del primer renglón y desde qué lado se alinea el texto. */
+function posicionEtiquetaRadar(i, renglones) {
+  var distancia = RADAR.radio + RADAR.separacionEtiquetas;
+  var p = puntoDelRadar(i, distancia);
+  var dx = p[0] - RADAR.centroX;
+  var seno = (p[1] - RADAR.centroY) / distancia;
+  var alto = RADAR.interlineadoEtiquetas;
+  var y;
+  if (seno < -0.9) y = p[1] - 4 - (renglones - 1) * alto;      // arriba: el texto crece hacia arriba
+  else if (seno > 0.5) y = p[1] + 12;                          // abajo: crece hacia abajo
+  else y = p[1] + 4 - (renglones - 1) * alto / 2;              // a los costados: centrado en la punta
+  return { x: p[0], y: y, ancla: dx < -8 ? 'end' : (dx > 8 ? 'start' : 'middle') };
 }
 
 /** Los cinco puntos de una forma, como los pide el atributo points de un polígono. */

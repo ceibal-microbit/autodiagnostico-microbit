@@ -887,7 +887,7 @@ function filaDeRespuesta_(datos, fecha, mailEnviado) {
 
 // Geometría del radar: es la misma de src/buscador.html (RADAR, puntoDelRadar, distanciaDePromedio).
 // test/perfil-pdf.test.js compara los puntos de las dos versiones y falla si difieren.
-const RADAR_ = { centroX: 160, centroY: 152, radio: 112, separacionNumeros: 17 };
+const RADAR_ = { centroX: 160, centroY: 152, radio: 112, separacionEtiquetas: 10, interlineadoEtiquetas: 13 };
 // Hasta qué promedio llega cada zona del radar (los niveles de docs/INSTRUMENTO.md), de afuera hacia adentro.
 const ZONAS_RADAR_ = [[5, '#93D2C9'], [3.8, '#CDE9E5'], [2.5, '#F6FBFA']];
 // Color de cada dimensión y su versión oscura (la paleta de src/estilos.html).
@@ -917,22 +917,46 @@ function puntosDelRadar_(promedios) {
   return promedios.map((p, i) => puntoDelRadar_(i, distanciaDePromedio_(p)).map(v => v.toFixed(1)).join(',')).join(' ');
 }
 
+/** Parte el nombre corto de una dimensión en hasta dos renglones, por la mitad de las palabras (igual que src/buscador.html). */
+function partirEtiquetaRadar_(nombre) {
+  const palabras = String(nombre).trim().split(/\s+/).filter(Boolean);
+  if (palabras.length < 2) return palabras;
+  const corte = Math.ceil(palabras.length / 2);
+  return [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')];
+}
+
+/** Dónde va la etiqueta de la dimensión i: x, y del primer renglón y alineación (igual que src/buscador.html). */
+function posicionEtiquetaRadar_(i, renglones) {
+  const distancia = RADAR_.radio + RADAR_.separacionEtiquetas;
+  const p = puntoDelRadar_(i, distancia);
+  const dx = p[0] - RADAR_.centroX;
+  const seno = (p[1] - RADAR_.centroY) / distancia;
+  const alto = RADAR_.interlineadoEtiquetas;
+  let y;
+  if (seno < -0.9) y = p[1] - 4 - (renglones - 1) * alto;
+  else if (seno > 0.5) y = p[1] + 12;
+  else y = p[1] + 4 - (renglones - 1) * alto / 2;
+  return { x: p[0], y: y, ancla: dx < -8 ? 'end' : (dx > 8 ? 'start' : 'middle') };
+}
+
 /** El radar como SVG, con tamaño fijo y colores en cada elemento (el conversor a PDF no lee bien las clases de CSS). */
-function armarRadarSvg_(dimensiones) {
+function armarRadarSvg_(dimensiones, etiquetas) {
   const promedios = dimensiones.map(d => d.suma / 3);
   const zonas = ZONAS_RADAR_.map(z => '<polygon points="' + puntosDelRadar_([z[0], z[0], z[0], z[0], z[0]]) + '" fill="' + z[1] + '" stroke="#FFFFFF" stroke-width="1.5"/>').join('');
   const ejes = dimensiones.map((_, i) => {
     const borde = puntoDelRadar_(i, RADAR_.radio);
     return '<line x1="' + RADAR_.centroX + '" y1="' + RADAR_.centroY + '" x2="' + borde[0].toFixed(1) + '" y2="' + borde[1].toFixed(1) + '" stroke="#FFFFFF" stroke-width="1"/>';
   }).join('');
-  const forma = '<polygon points="' + puntosDelRadar_(promedios) + '" fill="' + VERDE_CEIBAL_ + '" fill-opacity="0.22" stroke="' + VERDE_CEIBAL_ + '" stroke-width="2" stroke-linejoin="round"/>';
+  const forma = '<polygon points="' + puntosDelRadar_(promedios) + '" fill="none" stroke="' + VERDE_CEIBAL_ + '" stroke-width="2" stroke-linejoin="round"/>';
   const marcas = dimensiones.map((_, i) => {
     const punto = puntoDelRadar_(i, distanciaDePromedio_(promedios[i]));
-    const numero = puntoDelRadar_(i, RADAR_.radio + RADAR_.separacionNumeros);
-    return '<circle cx="' + punto[0].toFixed(1) + '" cy="' + punto[1].toFixed(1) + '" r="6" fill="' + COLORES_DIMENSION_[i][0] + '" stroke="' + VERDE_CEIBAL_ + '" stroke-width="1.5"/>' +
-      '<text x="' + numero[0].toFixed(1) + '" y="' + numero[1].toFixed(1) + '" dy="5" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#111111" text-anchor="middle">' + (i + 1) + '</text>';
+    const renglones = partirEtiquetaRadar_((etiquetas && etiquetas[i]) || '');
+    const pos = posicionEtiquetaRadar_(i, renglones.length);
+    const textos = renglones.map((r, j) =>
+      '<text x="' + pos.x.toFixed(1) + '" y="' + (pos.y + j * RADAR_.interlineadoEtiquetas).toFixed(1) + '" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="' + pos.ancla + '">' + escaparHtml_(r) + '</text>').join('');
+    return '<circle cx="' + punto[0].toFixed(1) + '" cy="' + punto[1].toFixed(1) + '" r="6" fill="' + COLORES_DIMENSION_[i][0] + '" stroke="' + VERDE_CEIBAL_ + '" stroke-width="1.5"/>' + textos;
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="300" viewBox="0 0 320 300">' + zonas + ejes + forma + marcas + '</svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="416" height="300" viewBox="-48 0 416 300">' + zonas + ejes + forma + marcas + '</svg>';
 }
 
 /** Un cuadrito de color como SVG: el conversor a PDF ignora el background de CSS, pero dibuja bien el SVG. */
@@ -992,13 +1016,13 @@ function armarHtmlPerfil_(datos, nombreCentro, textos, opciones) {
   }).join('');
   const lista = dimensiones.map((d, i) =>
     '<tr><td style="padding:6px 8px 6px 0;border-top:1px solid #E5E7EB;width:14px;">' + cuadritoSvg_(COLORES_DIMENSION_[i][0]) + '</td>' +
-    '<td style="padding:6px 8px 6px 0;border-top:1px solid #E5E7EB;font-size:13px;">' + (i + 1) + '. ' + nombreDimension(d.id) + '</td>' +
+    '<td style="padding:6px 8px 6px 0;border-top:1px solid #E5E7EB;font-size:13px;">' + nombreDimension(d.id) + '</td>' +
     '<td style="padding:6px 0;border-top:1px solid #E5E7EB;font-size:13px;font-weight:bold;text-align:right;">' + formatearPromedio_(d.suma) + '</td></tr>').join('');
 
   const tarjetas = dimensiones.map((d, i) =>
     '<table width="' + W + '" cellspacing="0" cellpadding="0" style="margin:0 0 14px 0;border:1px solid #E5E7EB;">' +
     '<tr><td style="padding:0;">' + franjaSvg_(W - 2, 58, COLORES_DIMENSION_[i][0], '#111111', [
-      { texto: (i + 1) + '. ' + textoPlano(d.id + '_nombre'), y: 25, tamano: 15, negrita: true },
+      { texto: textoPlano(d.id + '_nombre'), y: 25, tamano: 15, negrita: true },
       { texto: TEXTO_NIVEL_[d.nivel] + '  ·  Promedio ' + formatearPromedio_(d.suma), y: 44, tamano: 12, negrita: true },
     ]) + '</td></tr>' +
     '<tr><td style="padding:12px 14px;font-size:13px;line-height:1.45;">' +
@@ -1014,7 +1038,7 @@ function armarHtmlPerfil_(datos, nombreCentro, textos, opciones) {
     '<h1 style="font-size:21px;margin:4px 0 6px 0;">' + escaparHtml_(primerNombre) + ', este es el resultado de tu autodiagnóstico</h1>' +
     '<p style="font-size:12px;color:#4B5563;margin:0 0 14px 0;">' + escaparHtml_(datos.nombre) + ' · ' + escaparHtml_(nombreCentro) + ' · ' + escaparHtml_(opciones.fecha) + '</p>' +
     '<p style="font-size:13px;color:#4B5563;margin:0 0 8px 0;">Cada punta del radar es tu promedio en una dimensión: del centro (1) al borde (5).</p>' +
-    '<div style="text-align:center;margin:0 0 6px 0;">' + armarRadarSvg_(dimensiones) + '</div>' +
+    '<div style="text-align:center;margin:0 0 6px 0;">' + armarRadarSvg_(dimensiones, dimensiones.map(d => textoPlano(d.id + '_corto') || textoPlano(d.id + '_nombre'))) + '</div>' +
     '<table cellspacing="0" cellpadding="0" align="center" style="margin:0 auto 10px auto;"><tr>' + leyenda + '</tr></table>' +
     '<table width="' + W + '" cellspacing="0" cellpadding="0" style="margin:0 0 18px 0;">' + lista + '</table>' +
     tarjetas +
@@ -1028,7 +1052,7 @@ function armarHtmlPerfil_(datos, nombreCentro, textos, opciones) {
 
 if (typeof module !== 'undefined') {
   module.exports = {
-    escaparHtml_, puntoDelRadar_, distanciaDePromedio_, puntosDelRadar_, armarRadarSvg_, cuadritoSvg_, franjaSvg_, nombreDeCentroParaPerfil_, armarHtmlPerfil_,
+    escaparHtml_, puntoDelRadar_, distanciaDePromedio_, puntosDelRadar_, partirEtiquetaRadar_, posicionEtiquetaRadar_, armarRadarSvg_, cuadritoSvg_, franjaSvg_, nombreDeCentroParaPerfil_, armarHtmlPerfil_,
     NOMBRE_ARCHIVO_PERFIL_, RADAR_, ZONAS_RADAR_,
     VERSION, VERSION_INSTRUMENTO,
     PESTANAS_, COLUMNAS_UNIVERSO_, ENCABEZADOS_TEXTOS_, ENCABEZADOS_CONFIG_, ENCABEZADOS_RESPUESTAS_,

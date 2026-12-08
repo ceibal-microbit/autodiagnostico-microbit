@@ -493,7 +493,7 @@
     return nodo;
   }
 
-  /** Radar: una sola forma, del centro (1) al borde (5). El número identifica cada dimensión y la lista de abajo da los valores. */
+  /** Radar: una sola forma, del centro (1) al borde (5). Cada punta lleva el nombre corto de su dimensión y la lista de abajo da los valores. */
   function radar(dimensiones) {
     var promedios = dimensiones.map(function (d) { return d.suma / 3; });
     var zonas = ZONAS_RADAR.map(function (z) { return svg('polygon', { 'class': 'r-zona-' + z[1], points: puntosDelRadar([z[0], z[0], z[0], z[0], z[0]]) }); });
@@ -503,24 +503,26 @@
     });
     var marcas = dimensiones.map(function (d, i) {
       var punto = puntoDelRadar(i, distanciaDePromedio(promedios[i]));
-      var numero = puntoDelRadar(i, RADAR.radio + RADAR.separacionNumeros);
+      var renglones = partirEtiquetaRadar(texto(d.id + '_corto') || texto(d.id + '_nombre'));
+      var pos = posicionEtiquetaRadar(i, renglones.length);
       var x = punto[0].toFixed(1);
       var y = punto[1].toFixed(1);
       return [
         svg('g', {},
-          svg('title', {}, (i + 1) + '. ' + texto(d.id + '_nombre') + ': promedio ' + formatearPromedio(d.suma) + ', ' + NIVELES[d.nivel].texto),
+          svg('title', {}, texto(d.id + '_nombre') + ': promedio ' + formatearPromedio(d.suma) + ', ' + NIVELES[d.nivel].texto),
           svg('circle', { 'class': 'r-toque', cx: x, cy: y, r: 18 }),
           svg('circle', { 'class': 'r-marca', cx: x, cy: y, r: 6, style: 'fill:var(--c' + (i + 1) + ')' })),
-        svg('text', { 'class': 'r-num', x: numero[0].toFixed(1), y: numero[1].toFixed(1) }, String(i + 1)),
-      ];
+      ].concat(renglones.map(function (renglon, j) {
+        return svg('text', { 'class': 'r-etiqueta', x: pos.x.toFixed(1), y: (pos.y + j * RADAR.interlineadoEtiquetas).toFixed(1), 'text-anchor': pos.ancla }, renglon);
+      }));
     });
     var color = function (i) { var c = el('span', { clase: 'r-color' }); c.style.background = 'var(--c' + (i + 1) + ')'; return c; };
     return el('figure', { clase: 'radar' },
-      svg('svg', { viewBox: '0 0 320 300', role: 'img', 'aria-label': 'Gráfico de radar con tu promedio en las cinco dimensiones. Los valores están en la lista de abajo.' },
+      svg('svg', { viewBox: '-48 0 416 300', role: 'img', 'aria-label': 'Gráfico de radar con tu promedio en las cinco dimensiones. Los valores están en la lista de abajo.' },
         zonas, ejes, svg('polygon', { 'class': 'r-forma', points: puntosDelRadar(promedios) }), marcas),
       el('figcaption', { clase: 'r-leyenda' }, ['f', 'd', 'c'].map(function (n) { return el('span', {}, el('i', { clase: 'r-zona-' + n }), NIVELES[n].texto); })),
       el('ul', { clase: 'radar-lista' }, dimensiones.map(function (d, i) {
-        return el('li', {}, color(i), el('span', { clase: 'r-nombre' }, (i + 1) + '. ' + texto(d.id + '_nombre')), el('span', { clase: 'r-valor' }, formatearPromedio(d.suma)));
+        return el('li', {}, color(i), el('span', { clase: 'r-nombre' }, texto(d.id + '_nombre')), el('span', { clase: 'r-valor' }, formatearPromedio(d.suma)));
       })));
   }
 
@@ -535,7 +537,7 @@
       radar(perfil.dimensiones),
       perfil.dimensiones.map(function (d, i) {
         var cabecera = el('div', { clase: 'dim-top' }, el('span', { clase: 'ico' }, icono(i)), el('div', { clase: 'dim-tit' },
-          el('h3', {}, (i + 1) + '. ' + texto(d.id + '_nombre')),
+          el('h3', {}, texto(d.id + '_nombre')),
           el('div', { clase: 'dim-nivel' }, chip(d.nivel), el('span', {}, 'Promedio ', el('strong', {}, formatearPromedio(d.suma))))));
         cabecera.style.background = 'var(--c' + (i + 1) + ')';
         return el('article', { clase: 'dim' }, cabecera, el('div', { clase: 'dim-body' },
