@@ -11,7 +11,7 @@ La web app no se publica para docentes hasta que todos los puntos estén tildado
 - [ ] Hay una lista de quiénes editan el script y la Sheet (2 o 3 personas como máximo).
 - [ ] El resto del equipo accede con permiso de lectura.
 - [ ] La cuenta dedicada tiene verificación en dos pasos.
-- [ ] clasp: lo ejecuta solo una persona; `clasp logout` al terminar cada despliegue; Claude Code tiene clasp bloqueado.
+- [ ] clasp: `clasp login` solo lo hace Santi y está bloqueado para Claude Code; Claude puede correr `push` y `deploy` (prueba antes que producción, con tests en verde y agentes pasados); nadie lee `.clasprc.json`; `clasp logout` al terminar cada despliegue.
 
 ## 2. Funciones expuestas
 
@@ -66,7 +66,7 @@ Los valores salen de la pestaña Config y se ajustan después del piloto.
 - [ ] El PDF escapa nombre y centro.
 - [ ] La respuesta de `guardarRespuesta` contiene solo el perfil de ese envío, y `descargarPerfil` devuelve solo el PDF armado con ese mismo envío.
 - [ ] El avance guardado en el navegador queda solo en esa pestaña, se borra al enviar y se descarta si tiene más de 6 horas.
-- [ ] Los textos de la pestaña Textos los edita el equipo, pero se tratan como no confiables: en la página se muestran solo con `textContent` o `createTextNode` (nunca `innerHTML` ni `<?!=`); en el PDF y el mail se escapan `& < > " '`. Test con `<img src=x onerror=alert(1)>` en un texto.
+- [ ] Los textos de la pestaña Textos los edita el equipo, pero se tratan como no confiables: en la página se muestran solo con `textContent` o `createTextNode` (nunca `innerHTML` ni `<?!=`); en el PDF se escapan `& < > " '`. Test con `<img src=x onerror=alert(1)>` en un texto.
 - [ ] La página pública no muestra el nombre de la planilla ("Planilla vinculada…" de la fase 1): sacarlo antes de publicar.
 
 ## 7. Datos personales

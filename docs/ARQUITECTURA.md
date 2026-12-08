@@ -5,7 +5,7 @@
 | Pieza | Dónde vive | Qué hace |
 | --- | --- | --- |
 | Página (`index.html` y parciales) | Navegador del docente | Pantallas, buscador de centros, validación amigable, muestra el perfil |
-| Código del servidor (`src/*.js`) | Apps Script, como la cuenta dedicada | Entrega la página y los datos, valida, calcula, guarda, genera PDF, manda mail |
+| Código del servidor (`src/*.js`) | Apps Script, como la cuenta dedicada | Entrega la página y los datos, valida, calcula, guarda, genera PDF |
 | Google Sheet | Unidad compartida del programa | Catálogo, textos, configuración y respuestas |
 
 El script está **vinculado** a la Sheet. Hay dos copias completas (Sheet + script): **prueba** y **producción**.
@@ -76,10 +76,6 @@ Las reglas de validación están en `docs/SEGURIDAD.md`, sección 3.
 
 Recibe el mismo `envio`, lo valida de nuevo y recalcula el perfil. Devuelve `{ ok: true, pdf, nombreArchivo }`, con el PDF en base64, o `{ ok: false, mensaje }`. No lee Respuestas ni escribe nada.
 
-### `enviarPerfilPorMail(envio)`
-
-Recibe el mismo `envio` y lo valida de nuevo. Devuelve siempre `{ ok: true, mensaje }` con el mismo texto, salvo un envío inválido, que devuelve `{ ok: false, mensaje }`. Con el bloqueo tomado, busca la fila de hoy con esa cédula y ese correo; si existe y lo permiten `modo_mail` y los topes, manda el mail y actualiza `mail_enviado` en esa fila.
-
 ## Pestañas de la Sheet
 
 | Pestaña | Quién la escribe | Contenido |
@@ -102,13 +98,13 @@ Claves sugeridas: `d1_observa`, `d1_f_texto`, `d1_f_rec`, `d1_d_texto`, …, `d5
 
 ### Config
 
-`max_envios_cedula_dia` (3) · `max_mails_destino_dia` (1) · `max_envios_hora` (20 mientras se prueba) · `max_mails_hora` (10) · `max_mails_dia` (20) · `segundos_minimos` (60) · `correo_equipo_alertas` · `modo_mail` (`apagado`) · `correos_de_prueba`.
+`max_envios_cedula_dia` (3) · `max_envios_hora` (20 mientras se prueba) · `segundos_minimos` (60) · `correo_equipo_alertas` · (en desuso, pendientes de sacar: `max_mails_destino_dia`, `max_mails_hora`, `max_mails_dia`, `modo_mail`, `correos_de_prueba`).
 
-Columnas de la pestaña: `clave` · `valor` · `descripcion`. "Preparar planilla" las carga con esos valores iniciales; `correo_equipo_alertas` y `correos_de_prueba` salen vacíos hasta que el equipo los complete. Si `max_envios_hora` o los topes de mails están vacíos, el servidor usa los valores mínimos de prueba, nunca "sin límite". `modo_mail`, `correos_de_prueba` y `correo_equipo_alertas` se usan desde la fase 5.
+Columnas de la pestaña: `clave` · `valor` · `descripcion`. "Preparar planilla" las carga con esos valores iniciales; `correo_equipo_alertas` y `correos_de_prueba` salen vacíos hasta que el equipo los complete. Si `max_envios_hora` está vacío, el servidor usa los valores mínimos de prueba, nunca "sin límite". Las llaves de mails no se usan en la versión 1.
 
 ### Respuestas
 
-`centro_texto` · `centro_codigo` · `origen_macheo` (`elegido por docente`, `pendiente de revisión`, `automático`, `revisado manualmente`) · `departamento` · `localidad` · `subsistema` · `nombre` · `cedula` · `email` · `fecha_hora` · `ctx_1`…`ctx_3` · `d1_i1`…`d5_i3` · `d1_suma`…`d5_suma` · `d1_nivel`…`d5_nivel` · `mail_enviado` · `version_app` · `version_instrumento` — mail_enviado: (`no` al guardar; `sí` o `límite` según lo que pase si el docente pide el mail).
+`centro_texto` · `centro_codigo` · `origen_macheo` (`elegido por docente`, `pendiente de revisión`, `automático`, `revisado manualmente`) · `departamento` · `localidad` · `subsistema` · `nombre` · `cedula` · `email` · `fecha_hora` · `ctx_1`…`ctx_3` · `d1_i1`…`d5_i3` · `d1_suma`…`d5_suma` · `d1_nivel`…`d5_nivel` · `mail_enviado` · `version_app` · `version_instrumento` — `mail_enviado` está en desuso (siempre `no`; pendiente de sacar del código sin romper el orden de columnas).
 
 Las columnas de texto libre (`nombre`, `cedula`, `email`, `localidad`, `centro_texto`) y las de versión (`version_app`, `version_instrumento`) tienen formato "Texto sin formato" (la cédula también, para no perder el cero inicial; se guarda siempre con 8 dígitos). El correo se guarda en minúsculas.
 
@@ -137,4 +133,3 @@ Configuración de la web app: ejecutar como quien implementa (`USER_DEPLOYING`) 
 Según la documentación de Google (consultada el 04/11/2026):
 - Unos 6 minutos por ejecución.
 - 30 ejecuciones simultáneas por usuario.
-- Una cuota diaria de destinatarios de mail: 100 en Gmail común y 1.500 en Workspace (la cuenta dedicada es Workspace paga). Se renueva 24 horas después del primer envío, no a una hora fija.

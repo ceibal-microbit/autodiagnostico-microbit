@@ -1,9 +1,8 @@
 /**
- * Correo.js — PDF del perfil y envío por mail (fase 5).
+ * Correo.js — PDF del perfil (el nombre quedó de cuando se pensaba mandar mails; la versión 1 no manda).
  *
  * - El PDF se arma desde HTML con Utilities.newBlob(html, 'text/html').getAs('application/pdf').
  * - Todo texto del docente se escapa antes de insertarlo (armarHtmlPerfil_ en nucleo.js).
- * - El mail no incluye la cédula. Asunto y remitente fijos. (Fase 5b: todavía no se manda ningún mail.)
  *
  * Pública: descargarPerfil. Todas las demás funciones terminan en guion bajo.
  */

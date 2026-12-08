@@ -1,11 +1,9 @@
 {
   "permissions": {
     "deny": [
-      "Bash(clasp:*)",
-      "Bash(npx clasp:*)",
-      "Bash(npx @google/clasp:*)",
-      "Bash(npm exec clasp:*)",
-      "Bash(npm run entorno:*)",
+      "Bash(clasp login:*)",
+      "Bash(npx clasp login:*)",
+      "Bash(npx @google/clasp login:*)",
       "Read(~/.clasprc.json)",
       "Read(**/.clasprc.json)",
       "Edit(**/.clasprc.json)"

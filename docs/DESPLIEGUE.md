@@ -1,6 +1,6 @@
 # Despliegue con clasp
 
-Lo hace **solo una persona** (Santi), nunca Claude Code. Siempre con la **cuenta dedicada del programa**, nunca con la cuenta laboral personal.
+Desde el 08/12/2026 lo hace Claude Code, salvo `clasp login` y las pruebas en el navegador, que son de Santi. Siempre con la **cuenta dedicada del programa**, nunca con la cuenta laboral personal. Claude nunca lee `.clasprc.json`.
 
 Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no existe, `clasp --help` muestra los de tu versión.
 
@@ -44,10 +44,9 @@ Algunos nombres de comandos cambian entre versiones de clasp. Si un comando no e
 2. Subir a **prueba** y probar:
    ```
    npm run entorno:prueba
-   clasp login
    clasp push
    ```
-   Probá con la URL de pruebas del editor (*Implementar → Probar implementaciones*, termina en `/dev`). Solo la ven quienes editan el script.
+   Si la sesión de clasp venció, Santi corre `clasp login` con la cuenta dedicada. Probá con la URL de pruebas del editor (*Implementar → Probar implementaciones*, termina en `/dev`). Solo la ven quienes editan el script.
 3. Publicar la versión en prueba, manteniendo la misma URL:
    ```
    clasp deploy -i <ID de implementación> -d "vX.Y.Z"

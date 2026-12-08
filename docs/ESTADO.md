@@ -42,7 +42,7 @@ Macheo
 - En la versión 1, "No encuentro mi centro" guarda el texto libre como `pendiente de revisión`. El macheo automático es una ayuda para revisar esos casos y **no corre al enviar**. Confirmado.
 
 Config
-- Mientras se prueba, los topes quedan al mínimo (ver `DECISIONES.md`, "Mails y topes"). Si un tope está vacío o no es válido, el servidor usa el mínimo. Antes del piloto hay que subirlos en Config.
+- Mientras se prueba, los topes quedan al mínimo (ver `DECISIONES.md`, "Topes de envíos"). Si un tope está vacío o no es válido, el servidor usa el mínimo. Antes del piloto hay que subirlos en Config.
 
 Versiones
 - `VERSION` sube a la nueva versión **al cerrar la fase**, después de la prueba real, no antes. El tag `vX.Y.Z` se crea después del merge.

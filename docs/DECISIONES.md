@@ -72,7 +72,7 @@
 
 - Repo privado en la organización `ceibal-microbit`.
 - El repo no lleva datos de Ceibal; los tests usan un catálogo sintético.
-- Del repo a Apps Script: clasp, con `clasp login` de la cuenta dedicada del programa. Claude Code nunca ejecuta clasp.
+- Del repo a Apps Script: clasp, con `clasp login` de la cuenta dedicada del programa. Desde el 08/12/2026 Claude Code puede correr `clasp push` y `clasp deploy` (primero prueba, después producción); `clasp login` lo sigue haciendo Santi, y Claude nunca lee ni toca las credenciales. Los cambios van directo a `main` una vez pasados los agentes `revisor` y `auditor-seguridad`; solo los cambios muy grandes van por PR.
 - Dos proyectos de Apps Script: prueba y producción, cada uno con su Sheet en la unidad compartida.
 - Circuito: especificar, delegar, revisar y documentar; agentes revisor y auditor de seguridad; tests con `node:test` y CI.
 
@@ -82,16 +82,16 @@
 - Comunicación: logo oficial y archivos de la tipografía Ceibal Mozaic.
 - Links definitivos de la Guía y del Cuaderno de Actividades.
 
-## Mails y topes
+## Topes de envíos (los mails quedaron sin efecto)
 
 - **La versión 1 no manda mails (decidido el 19/11/2026).** Se saca el permiso `script.send_mail` del manifiesto: el script solo puede leer y escribir su propia Sheet, sin Drive ni correo. El docente descarga su perfil en PDF. Lo de más abajo sobre mails, `modo_mail` y topes de mails queda **sin efecto** hasta que se decida volver a mandar mails; sigue escrito como referencia. Falta decidir qué hacer con el campo de correo (hoy obligatorio) y limpiar `docs/PLAN.md`, `docs/SEGURIDAD.md` y `docs/ESTADO.md`.
 
 - **Pasado el límite de 3 envíos por cédula por día, el docente ve su perfil y no se guarda nada.** Un rechazo revelaría si esa cédula ya respondió hoy. Quien repita más de 3 veces en un día no se entera de que esa vez no se guardó. Riesgo aceptado: alguien que conozca una cédula puede cargar 3 envíos con ella y la respuesta real de ese día no se guardaría, sin aviso. Al revisar las respuestas, conviene mirar las cédulas con filas de nombres o correos distintos.
 - **Un reintento no suma otra fila:** si en los últimos 10 minutos ya hay una fila con la misma cédula y las mismas respuestas, el docente ve su perfil y no se guarda otra. Pasa cuando se guardó, pero con mala señal el aviso no llegó al celular. Solo compara cédula y respuestas: si alguien corrige su centro o su nombre y repite lo mismo en esos 10 minutos, queda la primera fila.
-- **Ningún mail puede salir durante las pruebas.** En la fase 4 el código no usa ningún servicio de correo.
-- Un mail solo sale si hay una fila guardada hoy con esa cédula y ese correo, y como máximo uno por día a cada dirección. El aviso al docente es siempre el mismo, para que nadie pueda averiguar si una dirección ya recibió algo o si el envío fue descartado.
-- Desde la fase 5, una llave `modo_mail` en Config decide: `apagado` (o vacío o cualquier valor no reconocido) no manda nada; `solo_lista` manda solo a `correos_de_prueba`; `activo` manda a los docentes y se usa recién en el piloto.
-- **Corregir un correo mal escrito (decidido el 05/11/2026):** si el reintento idéntico trae un correo distinto, se guarda igual como fila nueva (cuenta contra el límite de 3 por cédula por día). Así hay una fila con el correo nuevo y el mail puede salir.
+- *(Sin efecto desde el 19/11/2026, ver arriba.)* **Ningún mail puede salir durante las pruebas.** En la fase 4 el código no usa ningún servicio de correo.
+- *(Sin efecto.)* Un mail solo sale si hay una fila guardada hoy con esa cédula y ese correo, y como máximo uno por día a cada dirección. El aviso al docente es siempre el mismo, para que nadie pueda averiguar si una dirección ya recibió algo o si el envío fue descartado.
+- *(Sin efecto.)* Desde la fase 5, una llave `modo_mail` en Config decide: `apagado` (o vacío o cualquier valor no reconocido) no manda nada; `solo_lista` manda solo a `correos_de_prueba`; `activo` manda a los docentes y se usa recién en el piloto.
+- **Corregir un correo mal escrito (decidido el 05/11/2026; la parte del mail quedó sin efecto):** si el reintento idéntico trae un correo distinto, se guarda igual como fila nueva (cuenta contra el límite de 3 por cédula por día). Así hay una fila con el correo nuevo y el mail puede salir.
 - **Sin alertas al equipo por ahora (05/11/2026):** no se programa el aviso por mail al superar el tope por hora. Sigue siendo obligatorio antes de publicar (fase 7); mientras tanto, el aviso queda en *Ejecuciones*.
-- **La ayuda del correo no cambia (05/11/2026):** sigue diciendo "Te vamos a enviar tu perfil a este correo." Se deja la decisión de cambiarla para más adelante.
-- Topes mínimos mientras se prueba: 20 envíos por hora, 10 mails por hora y 20 mails por día. Se suben en Config antes del piloto; la referencia para entonces es 300, 200 y 1.200.
+- **Ayuda del campo de correo (05/11/2026; ya no es cierta, ver arriba):** sigue diciendo "Te vamos a enviar tu perfil a este correo." Se deja la decisión de cambiarla para más adelante.
+- Tope mínimo mientras se prueba: 20 envíos por hora. Se sube en Config antes del piloto; la referencia para entonces es 300 (los topes de mails quedaron sin efecto).
