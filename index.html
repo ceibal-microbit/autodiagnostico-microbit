@@ -5,12 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autodiagnóstico docente micro:bit</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #F9FAFB; }
-  iframe { border: 0; width: 100%; height: 100vh; height: 100dvh; display: block; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #F9FAFB; }
+  iframe { position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
 </style>
 </head>
 <body>
 <!-- PRUEBA: apunta al despliegue de prueba de Apps Script. La app sigue viviendo allá; esta página solo la enmarca. -->
 <iframe src="https://script.google.com/macros/s/AKfycby_BO4YpnTzcUfpK60kZ2WABdnLMnmcyoaFF7AlibeedLDL5JCLaoQQpGWVnkB6YSE/exec" title="Autodiagnóstico docente micro:bit" allow="downloads"></iframe>
+<script>
+  // Cuando aparece el teclado del celular, el iframe se achica a la parte visible y la página de afuera no se desplaza.
+  (function () {
+    var marco = document.querySelector('iframe');
+    var v = window.visualViewport;
+    if (!v) return;
+    function ajustar() { marco.style.height = v.height + 'px'; window.scrollTo(0, 0); }
+    v.addEventListener('resize', ajustar);
+    v.addEventListener('scroll', function () { window.scrollTo(0, 0); });
+    ajustar();
+  })();
+</script>
 </body>
 </html>
